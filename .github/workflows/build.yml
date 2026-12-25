@@ -1,0 +1,52 @@
+name: Build Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Arrange files
+        run: |
+          mkdir -p www assets
+          cp index.html manifest.json icon-192.png icon-512.png icon-maskable-512.png bg.jpg www/
+          cp icon-only.png icon-foreground.png assets/
+      - name: Install
+        run: npm install
+      - name: Add Android
+        run: npx cap add android
+      - name: Icons
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#5c0a12' --splashBackgroundColor '#510a10' || true
+      - name: Full screen, no bars
+        run: |
+          sed -i 's#</style>#<item name="android:statusBarColor">\#5c0a12</item><item name="android:navigationBarColor">\#510a10</item></style>#' android/app/src/main/res/values/styles.xml || true
+      - name: Sync
+        run: npx cap sync android
+      - name: Make signing key
+        run: keytool -genkeypair -v -keystore kabir.jks -alias kabir -keyalg RSA -keysize 2048 -validity 10000 -storepass kabir123456 -keypass kabir123456 -dname "CN=Kabir Parmeshwar, O=Kabir, C=IN"
+      - name: Build APK and AAB
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease --no-daemon \
+            -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/kabir.jks \
+            -Pandroid.injected.signing.store.password=kabir123456 \
+            -Pandroid.injected.signing.key.alias=kabir \
+            -Pandroid.injected.signing.key.password=kabir123456
+      - name: Save files
+        uses: actions/upload-artifact@v4
+        with:
+          name: kabir-app
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+            kabir.jks
