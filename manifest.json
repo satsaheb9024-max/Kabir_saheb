@@ -1,0 +1,18 @@
+{
+  "name": "पूर्ण ब्रह्म कबीर परमेश्वर",
+  "short_name": "कबीर परमेश्वर",
+  "description": "सत्संग, भजन, पुस्तकें और ज्ञान एक ही ऐप में",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "hi",
+  "background_color": "#000000",
+  "theme_color": "#5c0a12",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
