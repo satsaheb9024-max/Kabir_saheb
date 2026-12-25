@@ -1,0 +1,8 @@
+सारी फाइलें सीधी हैं, कोई फोल्डर नहीं।
+
+1. GitHub रिपॉजिटरी में Add file > Upload files दबाइए और इन सब फाइलों को एक साथ चढ़ाइए
+   (build.yml को छोड़कर, उसे नीचे बताए तरीके से रखना है)।
+2. Add file > Create new file दबाइए। नाम वाले खाने में लिखिए:  .github/workflows/build.yml
+   (स्लैश लिखते ही फोल्डर अपने आप बन जाएँगे)। फिर build.yml की सारी लिखावट वहाँ चिपकाइए और Commit दबाइए।
+3. Actions टैब > Build Android > Run workflow।
+4. 8-10 मिनट बाद Artifacts में kabir-app डाउनलोड कीजिए, उसमें APK, AAB और kabir.jks है।
